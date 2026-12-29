@@ -29,6 +29,10 @@ for (const name of ['react', 'react-dom']) {
 app.get('/api/photos', photos.list)
 app.get('/api/photos/:id', photos.detail)
 
+// Editor routes
+if (editing) {
+  app.get('/api/files', photos.files)
+}
 
 app.use(function missing(req, res) {
   res.status(404).json({ error: 'Page or resource not found.' })

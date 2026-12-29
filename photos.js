@@ -22,4 +22,14 @@ async function detail(req, res) {
   res.json(item)
 }
 
-module.exports = { list, detail }
+const filenamePattern = /^[A-Za-z0-9_-]+[.](jpg|jpeg|png|webp)$/
+async function filenames() {
+  const entries = await fs.readdir(folder, { withFileTypes: true })
+  return entries.filter(entry => entry.isFile() && filenamePattern.test(entry.name))
+    .map(entry => entry.name).sort()
+}
+async function files(req, res) {
+  res.json(await filenames())
+}
+
+module.exports = { list, detail, files }
