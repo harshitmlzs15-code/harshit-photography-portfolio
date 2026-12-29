@@ -111,3 +111,11 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: var(--label); colo
 .missing, .recent p, .recent [role=alert] { font-size: var(--label); text-transform: none }
 .missing { padding: 6px }
 .strip .missing { max-height: 100%; overflow: auto }
+.tile i:empty::before, .tile i:empty::after {
+  position: absolute; content: ""; top: 9px; right: 9px;
+  width: 10px; height: 10px; border-top: 1px solid currentColor; border-right: 1px solid currentColor;
+}
+.tile i:empty::after { width: 15px; height: 0; border-right: 0; transform-origin: right; transform: rotate(-45deg) }
+.notes, .hello, .works { padding-bottom: 45px }
+.gear, .recent > a, .status { padding-right: 46px }
+.gear .kit { width: calc(100% + 34px) }

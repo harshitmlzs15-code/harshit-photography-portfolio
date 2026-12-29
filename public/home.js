@@ -31,3 +31,32 @@ function Recent({ data }) {
       h(Picture, { photo }))))
 }
 
+function Home() {
+  const [light, setLight] = React.useState(false)
+  return h('main', { className: light ? 'stage light' : 'stage' },
+    h('div', { className: 'rim' },
+      h('div', { className: 'top' },
+        h(Identity, { light }),
+        h('div', { className: 'middle' },
+          h('div', { className: 'tile portrait' },
+            h(Picture, { photo: { filename: profile.portrait, alt: profile.portraitAlt } })),
+          h(LinkTile, { label: 'Say hello 👋', title: 'Let’s work together',
+            href: '/contact', styleName: 'hello' })),
+        h('div', { className: 'right' },
+          h(LinkTile, { label: 'Status', title: profile.available ? 'Available' : 'Enquiries',
+            href: '/contact', styleName: profile.available ? 'status available' : 'status' }),
+          h('button', { className: 'tile theme', onClick: () => setLight(!light) },
+            h('b', { 'aria-hidden': true }, light ? '☀' : ''),
+            light ? 'Switch to dark mode' : 'Switch to light mode'),
+          h(LinkTile, { label: 'Works', title: 'View my work', href: '/work', styleName: 'works' }),
+          h(LinkTile, { label: 'About', href: '/about', styleName: 'about' }))),
+      h('div', { className: 'bottom' },
+        h('section', { className: 'tile recent' },
+          h('a', { href: '/work' }, h('small', null, 'Selected frames'), 'Recent work',
+            h('i', { 'aria-hidden': true }, '')),
+          h(Collection, { url: '/api/photos', view: Recent })),
+        h(LinkTile, { label: 'Field notes', title: profile.headline, href: '/about#notes', styleName: 'notes' }),
+        h(LinkTile, { label: 'Camera bag', title: 'My kit', href: '/about#gear', styleName: 'gear' },
+          h('div', { className: 'kit' }, profile.kit.map(item => h('span', { key: item }, item)))))))
+}
+root.render(h(Home))

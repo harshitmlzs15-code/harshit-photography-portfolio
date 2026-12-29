@@ -19,6 +19,7 @@ function page(url, file) {
   })
 }
 
+page('/', 'pages/home.html')
 page('/work', 'pages/work.html')
 page('/about', 'pages/about.html')
 page('/contact', 'pages/contact.html')
