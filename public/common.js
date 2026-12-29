@@ -41,3 +41,9 @@ function photoLink(photo) {
   return '/work?id=' + photo._id
 }
 
+function Socials() {
+  return Object.entries(profile.socials).map(function link([name, url]) {
+    if (!url.trim().startsWith('https://')) return null
+    return h('a', { key: name, href: url }, name)
+  })
+}
