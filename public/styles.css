@@ -153,3 +153,110 @@ button:disabled { opacity: .6 }
   .bottom .tile { order: 6; min-height: 188px }
   .stage::before { position: fixed }
 }
+@container (max-width:599px) or (max-width:37.45rem) {
+  .rim { grid-template-columns: minmax(0,1fr) }
+  .portrait { grid-row: auto }
+  .about, .status { min-height: 76px }
+  .theme { min-height: 112px }
+}
+@media (max-height:679px) { .stage { padding-inline: max(0px, (100% - 940px) / 2) } }
+.status.available span::before { color: #9ade88 }
+.light .status.available span::before { color: #27813a }
+.light .portrait img { filter: contrast(1.08) brightness(1.03) }
+.portrait { position: relative }
+.portrait::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at 54% 36%, transparent 22%, #0003 60%, #0008 100%);
+}
+.light .portrait::after { opacity: .45 }
+@container (max-width: 360px) {
+  .identity nav { grid-template-columns: repeat(2, minmax(0,1fr)) }
+}
+
+/* Reserve equal space for each digit so the time stays still as it ticks. */
+time span { display: inline-block; width: .69em; text-align: center }
+time span:nth-of-type(3n) { width: .43em }
+@container (max-width: 360px) {
+  time { font-size: var(--lead) }
+  .identity h1 { font-size: clamp(var(--body), 5.6cqw, var(--lead)) }
+}
+
+/* Single-photo spread. Keep the gallery and the admin dashboard independent. */
+.viewer {
+  height: 100vh; height: 100dvh;
+  width: min(100%, 1560px); margin: auto;
+  display: grid; grid-template-rows: auto minmax(0, 1fr);
+  padding: clamp(6px, 2vh, 24px) clamp(16px, 5vw, 84px) 4vh;
+}
+.viewer header {
+  align-items: center; padding-bottom: 8px;
+  border-bottom: 1px solid #ffffff26;
+}
+.viewer header a { text-decoration: none; font-size: .94rem }
+.viewer header a:hover { text-decoration: underline }
+.viewer header img { height: 46px; width: 54px; object-fit: contain }
+.spread {
+  display: grid; grid-template-columns: minmax(0, 1.618fr) minmax(0, 1fr);
+  gap: clamp(22px, 5vw, 84px); padding-top: 4vh;
+  min-height: 0;
+}
+.spread figure {
+  margin: 0; min-height: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: clamp(8px, 2.2vh, 24px);
+}
+.spread figure img {
+  width: 100%; height: auto; min-height: 0;
+  object-fit: contain;
+}
+.spread figcaption { flex: none; width: 100%; text-align: center }
+.spread h1 {
+  margin: 0; font-size: clamp(1.22rem, min(2.35vw, 4.1vh), 2.6rem);
+  line-height: 1.2; text-wrap: balance;
+}
+.story {
+  display: flex; flex-direction: column; justify-content: center;
+  align-items: stretch; min-height: 0; max-width: 43ch;
+}
+.story small {
+  flex: none; display: flex; align-items: center; gap: 1em;
+  text-transform: uppercase; letter-spacing: .12em; color: #bcbab4;
+}
+.story small::before { content: ''; width: 2.6em; height: 1px; background: currentColor }
+.story p {
+  margin: 1em 0 0; font-size: clamp(.94rem, 1.34vw, 1.23rem);
+  line-height: 1.618; color: #e6e5e0;
+  column-count: 1; column-gap: 0; column-fill: auto;
+  overflow: hidden; min-height: 0; white-space: pre-line;
+  orphans: 1; widows: 1;
+}
+.story p:empty { margin: 0 }
+.story-pages { display: flex; align-items: center; gap: 1rem; flex: none; margin-top: 6px }
+.story-pages button { width: 44px; margin: 0; padding: 0; border-radius: 50% }
+.story-pages span { font-size: .8rem }
+@media (max-aspect-ratio: 9/10), (max-width: 700px) and (orientation: portrait) {
+  .viewer { padding: 6px 5vw 2vh }
+  .viewer header { padding-bottom: 3px }
+  .spread {
+    grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) auto;
+    gap: 2vh; padding-top: 2vh;
+  }
+  .story { max-height: 39vh; max-height: 39dvh; max-width: none }
+  .story p { font-size: clamp(.875rem, 3.6vw, 1.05rem); line-height: 1.42; margin-top: .45em }
+  .spread h1 { font-size: clamp(1.06rem, 4.9vw, 1.6rem) }
+}
+@media (max-height: 520px) {
+  .viewer { padding: 0 3vw 2vh }
+  .viewer header { padding: 0 }
+  .viewer header img { height: 36px }
+  .spread { padding-top: 2vh; gap: 3vw }
+  .spread h1 { font-size: 1rem }
+  .story p { font-size: .875rem; margin-top: .45em; line-height: 1.4 }
+  .story small { font-size: .7rem }
+}
+/* A definite column height lets the browser paginate on small screens. */
+.story p { max-height: calc(100dvh - 10vh - 125px) }
+.story.paged p { max-height: calc(100dvh - 10vh - 175px) }
+@media (max-aspect-ratio: 9/10), (max-width: 700px) and (orientation: portrait) {
+  .story p { max-height: calc(39dvh - 32px) }
+  .story.paged p { max-height: calc(39dvh - 82px) }
+}
