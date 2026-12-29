@@ -19,3 +19,9 @@ function Identity({ light }) {
       h(Socials)))
 }
 
+function LinkTile({ label, title, href, styleName, children }) {
+  return h('a', { className: 'tile ' + styleName, href },
+    h('small', null, label), title && h('span', null, title),
+    h('i', { 'aria-hidden': true }, styleName.startsWith('status') ? '+' : ''), children)
+}
+
