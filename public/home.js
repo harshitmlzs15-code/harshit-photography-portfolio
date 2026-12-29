@@ -25,3 +25,9 @@ function LinkTile({ label, title, href, styleName, children }) {
     h('i', { 'aria-hidden': true }, styleName.startsWith('status') ? '+' : ''), children)
 }
 
+function Recent({ data }) {
+  return h('div', { className: 'strip' }, data.slice(0, 3).map(photo =>
+    h('a', { key: photo._id, href: photoLink(photo), 'aria-label': photo.title },
+      h(Picture, { photo }))))
+}
+
