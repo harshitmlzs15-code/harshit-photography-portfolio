@@ -95,3 +95,10 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: var(--label); colo
 .identity nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; max-width: 320px; gap: 0 6px }
 .portrait { padding: 0; min-height: 0; overflow: hidden }
 .portrait img { min-height: 0; object-position: 68% 50%; filter: contrast(1.16) brightness(.86) }
+.status { font-size: var(--body) }
+.status small { margin-bottom: 4px }
+.status i { top: 25% }
+.status span::before { content: "● "; color: #eac489 }
+.theme { justify-content: space-between; border: 0; font-size: var(--label); color: var(--muted); text-align: left }
+.theme b { width: 24px; height: 24px; border-radius: 50%; background: #eee; clip-path: path("M 15 0 A 12 12 0 1 0 24 14 A 9 9 0 0 1 15 0") }
+.light b { clip-path: none; background: none; font-size: var(--heading) }
