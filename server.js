@@ -18,6 +18,7 @@ function page(url, file) {
   })
 }
 
+app.use('/assets', express.static(__dirname + '/public', { index: false }))
 
 app.use(function missing(req, res) {
   res.status(404).json({ error: 'Page or resource not found.' })
