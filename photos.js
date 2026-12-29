@@ -60,4 +60,11 @@ async function validate(body, res) {
   return clean
 }
 
-module.exports = { list, detail, files }
+async function create(req, res) {
+  const photo = await validate(req.body, res)
+  if (!photo) return
+  const result = await req.app.locals.photos.insertOne(photo)
+  res.status(201).json({ ...photo, _id: result.insertedId })
+}
+
+module.exports = { list, detail, files, create }

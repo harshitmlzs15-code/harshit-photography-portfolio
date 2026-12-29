@@ -43,6 +43,7 @@ if (editing) {
   }
   const json = express.json({ limit: '12kb' })
   app.get('/api/files', photos.files)
+  app.post('/api/photos', localWrite, json, photos.create)
 }
 
 app.use(function missing(req, res) {
