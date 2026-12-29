@@ -48,3 +48,8 @@ img { display: block; width: 100%; height: 100%; object-fit: cover }
   background: linear-gradient(80deg,transparent 10%,#ffffff38 30%,transparent 40%,#ffffff82 53%,transparent 56%), url(photos/rain.webp) center 58% / cover;
   filter: grayscale(1) blur(20px) contrast(1.35) brightness(1.45);
 }
+.light {
+  background: #eeede9; color: #171717;
+  --muted: #484848; --panel: rgba(255,255,252,.88); --chip: #0001;
+}
+.light::before { opacity: .48 }
