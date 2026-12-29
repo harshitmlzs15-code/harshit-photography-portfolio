@@ -102,3 +102,12 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: var(--label); colo
 .theme { justify-content: space-between; border: 0; font-size: var(--label); color: var(--muted); text-align: left }
 .theme b { width: 24px; height: 24px; border-radius: 50%; background: #eee; clip-path: path("M 15 0 A 12 12 0 1 0 24 14 A 9 9 0 0 1 15 0") }
 .light b { clip-path: none; background: none; font-size: var(--heading) }
+.recent > a { display: block; width: 100% }
+.recent i { top: 12px }
+.strip, .kit { display: flex; gap: 3px; width: 100%; margin-top: auto; padding-top: 8px }
+.strip a { flex: 1; min-width: 44px; height: clamp(70px,10vh,100px); overflow: hidden; border-radius: 8px }
+.kit span { flex: 1; background: var(--chip); padding: 12px 4px; text-align: center; font-size: var(--label); border-radius: 12px; display: grid; place-items: center }
+.gear i { top: 12px }
+.missing, .recent p, .recent [role=alert] { font-size: var(--label); text-transform: none }
+.missing { padding: 6px }
+.strip .missing { max-height: 100%; overflow: auto }
