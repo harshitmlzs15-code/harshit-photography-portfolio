@@ -64,3 +64,19 @@ img { display: block; width: 100%; height: 100%; object-fit: cover }
 .middle { grid-template-rows: 256fr 154fr }
 .right { grid-template-rows: 64fr 116fr 146fr 80fr }
 .bottom { grid-template-columns: 314fr 274fr 282fr }
+.stage a { text-decoration: none }
+.tile {
+  position: relative; display: flex; flex-direction: column; align-items: flex-start;
+  border-radius: 15px; padding: 12px; background: var(--panel);
+  font-size: clamp(var(--body), min(1.72vw,2.3vh),var(--lead)); line-height: var(--half);
+  text-transform: uppercase; min-width: 0;
+}
+.tile small { text-transform: none; margin-bottom: 13px }
+.tile i {
+  position: absolute; bottom: 12px; right: 12px;
+  background: var(--chip); border-radius: 50%; width: 30px; height: 30px;
+  font-style: normal; font-size: var(--lead); line-height: 30px; text-align: center;
+  box-shadow: inset 0 1px #ffffff3d;
+}
+a:hover i, button:hover, .strip a:hover { box-shadow: inset 0 0 0 1px currentColor }
+nav a:hover, .page a:hover { text-decoration: underline }
