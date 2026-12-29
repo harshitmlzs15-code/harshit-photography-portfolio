@@ -138,3 +138,18 @@ button:disabled { opacity: .6 }
 .entry { display: flex; align-items: center; flex-wrap: wrap; gap: 10px }
 .entry img { width: 80px; height: 80px; border-radius: 8px }
 .entry span { flex: 1; min-width: 120px }
+@container (max-width: 959px) or (max-width: 59.95rem) {
+  .rim { width: min(94cqw,820px); aspect-ratio: auto; margin: 3vh auto; padding: 8px;
+    grid-template-columns: repeat(2,minmax(0,1fr)); grid-template-rows: auto }
+  .top, .middle, .right, .bottom { display: contents }
+  .tile { min-height: 138px }
+  .identity { grid-column: 1/-1; min-height: 320px }
+  .portrait { grid-row: span 2; aspect-ratio: 1; width: 100%; align-self: stretch }
+  .status { order: 1 }
+  .theme { order: 2 }
+  .works { order: 3 }
+  .hello { order: 4 }
+  .about { order: 5 }
+  .bottom .tile { order: 6; min-height: 188px }
+  .stage::before { position: fixed }
+}
