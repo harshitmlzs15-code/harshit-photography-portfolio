@@ -19,6 +19,7 @@ function page(url, file) {
   })
 }
 
+page('/work', 'pages/work.html')
 app.use('/assets', express.static(__dirname + '/public', { index: false }))
 for (const name of ['react', 'react-dom']) {
   app.get('/vendor/' + name + '.js', function sendLibrary(req, res) {
