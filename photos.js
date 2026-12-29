@@ -7,4 +7,19 @@ async function list(req, res) {
   res.json(items)
 }
 
-module.exports = { list }
+function readId(req, res) {
+  if (/^[a-f0-9]{24}$/i.test(req.params.id)) return new ObjectId(req.params.id)
+  res.status(400).json({ error: 'Invalid photo ID.' })
+}
+function missing(res) {
+  res.status(404).json({ error: 'Photo not found.' })
+}
+async function detail(req, res) {
+  const _id = readId(req, res)
+  if (!_id) return
+  const item = await req.app.locals.photos.findOne({ _id })
+  if (!item) return missing(res)
+  res.json(item)
+}
+
+module.exports = { list, detail }
