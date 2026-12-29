@@ -1,0 +1,15 @@
+{
+  "name": "harxhitt",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "demo": "node demo.js"
+  },
+  "dependencies": {
+    "express": "^5.1.0",
+    "mongodb": "^6.16.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  }
+}
