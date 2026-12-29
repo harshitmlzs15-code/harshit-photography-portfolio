@@ -1,4 +1,5 @@
 const express = require('express')
+const fs = require('node:fs')
 const { MongoClient } = require('mongodb')
 
 const app = express()
@@ -7,6 +8,15 @@ const editing = process.env.EDIT_MODE === '1' && process.env.NODE_ENV !== 'produ
 const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017'
 const client = new MongoClient(uri, { serverSelectionTimeoutMS: 3000 })
 app.locals.photos = client.db('portfolioDB').collection('photos')
+
+function page(url, file) {
+  app.get(url, function sendPage(req, res) {
+    fs.readFile(__dirname + '/' + file, 'utf8', function sendHtml(error, html) {
+      if (error) return res.status(500).type('html').send('<p>Page unavailable.</p>')
+      res.type('html').send(html)
+    })
+  })
+}
 
 
 app.use(function missing(req, res) {
