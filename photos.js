@@ -32,4 +32,32 @@ async function files(req, res) {
   res.json(await filenames())
 }
 
+async function validate(body, res) {
+  const limits = { title: 80, alt: 200, category: 40, caption: 500 }
+  const allowed = [...Object.keys(limits), 'filename', 'order']
+  function reject(error) {
+    res.status(400).json({ error })
+    return null
+  }
+  if (!body || Array.isArray(body) || Object.keys(body).some(key => !allowed.includes(key))) {
+    return reject('Unexpected fields.')
+  }
+  const clean = {}
+  for (const [key, limit] of Object.entries(limits)) {
+    if (typeof body[key] !== 'string') return reject('Expected text for ' + key)
+    const value = body[key].trim()
+    if ((!value && key !== 'caption') || value.length > limit) {
+      return reject('Check ' + key + ' (maximum ' + limit + ' characters).')
+    }
+    clean[key] = value
+  }
+  if (!Number.isSafeInteger(body.order) || body.order < 0) return reject('Invalid order.')
+  if (typeof body.filename !== 'string' || !(await filenames()).includes(body.filename)) {
+    return reject('Choose an existing photo file.')
+  }
+  clean.filename = body.filename
+  clean.order = body.order
+  return clean
+}
+
 module.exports = { list, detail, files }
