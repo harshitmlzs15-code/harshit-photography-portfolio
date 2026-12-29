@@ -31,6 +31,17 @@ app.get('/api/photos/:id', photos.detail)
 
 // Editor routes
 if (editing) {
+  const origin = 'http://127.0.0.1:' + port
+  function localWrite(req, res, next) {
+    if (req.get('Origin') !== origin || req.get('Host') !== '127.0.0.1:' + port) {
+      return res.status(403).json({ error: 'Open the editor at ' + origin + '/manage' })
+    }
+    if (req.method !== 'DELETE' && !req.is('application/json')) {
+      return res.status(400).json({ error: 'Expected JSON.' })
+    }
+    next()
+  }
+  const json = express.json({ limit: '12kb' })
   app.get('/api/files', photos.files)
 }
 
