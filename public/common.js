@@ -27,3 +27,17 @@ function Collection({ url, view }) {
   return h(view, { data })
 }
 
+function Picture({ photo }) {
+  const [failed, setFailed] = React.useState(false)
+  if (failed) return h('span', { className: 'missing' }, 'Image unavailable · ', photo.alt)
+  return h('img', {
+    src: '/assets/photos/' + encodeURIComponent(photo.filename),
+    alt: photo.alt,
+    onError: function unavailable() { setFailed(true) }
+  })
+}
+
+function photoLink(photo) {
+  return '/work?id=' + photo._id
+}
+
