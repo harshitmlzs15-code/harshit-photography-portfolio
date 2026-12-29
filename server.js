@@ -19,6 +19,12 @@ function page(url, file) {
 }
 
 app.use('/assets', express.static(__dirname + '/public', { index: false }))
+for (const name of ['react', 'react-dom']) {
+  app.get('/vendor/' + name + '.js', function sendLibrary(req, res) {
+    res.sendFile(__dirname + '/node_modules/' + name + '/umd/' + name + '.production.min.js')
+  })
+}
+
 
 app.use(function missing(req, res) {
   res.status(404).json({ error: 'Page or resource not found.' })
