@@ -8,3 +8,14 @@ function Clock() {
   return h('time', null, h('small', null, day), now.toTimeString().slice(0, 8).split('').map((digit, i) => h('span', { key: i }, digit)))
 }
 
+function Identity({ light }) {
+  return h('section', { className: 'tile identity' },
+    h('header', null, h('img', { className: 'mark', alt: 'Harxhitt', src: light ? '/assets/Harxhitt-Black.svg' : '/assets/Harxhitt-White.svg' }), h(Clock)),
+    h('h1', null, profile.intro.map(line => h('span', { key: line }, line))),
+    h('nav', null, h('a', { href: '/work' }, 'Gallery'),
+      h('a', { href: '/contact' }, 'Contact'),
+      h('a', { href: 'mailto:' + profile.email }, 'Email'),
+      h('a', { href: '/about#gear' }, 'Kit'),
+      h(Socials)))
+}
+
