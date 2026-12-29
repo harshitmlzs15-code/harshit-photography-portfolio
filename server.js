@@ -1,6 +1,7 @@
 const express = require('express')
 const fs = require('node:fs')
 const { MongoClient } = require('mongodb')
+const photos = require('./photos')
 
 const app = express()
 const port = Number(process.env.PORT || 3000)
@@ -25,6 +26,7 @@ for (const name of ['react', 'react-dom']) {
   })
 }
 
+app.get('/api/photos', photos.list)
 
 app.use(function missing(req, res) {
   res.status(404).json({ error: 'Page or resource not found.' })
