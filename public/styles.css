@@ -119,3 +119,14 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: var(--label); colo
 .notes, .hello, .works { padding-bottom: 45px }
 .gear, .recent > a, .status { padding-right: 46px }
 .gear .kit { width: calc(100% + 34px) }
+.page { max-width: 1080px; margin: auto; padding: 4vw; line-height: var(--phi) }
+.page article, form, .entry { background: #1c1c1c; padding: clamp(14px,3vw,32px); border-radius: 18px; margin: 16px 0 }
+.page article { max-width: 720px; margin: 16px auto }
+.page a { margin-right: 1rem; max-width: 100% }
+.page h1 { font-size: clamp(var(--heading), 5vw, var(--display)) }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,270px),1fr)); gap: 20px }
+.gallery a { display: block; margin: 0 }
+.gallery img { height: auto; aspect-ratio: 4/3; border-radius: 14px }
+.gallery span { display: block; padding: 12px 0 }
+.page .full { max-width: none }
+.full img { height: auto; max-height: 70vh; object-fit: contain }
