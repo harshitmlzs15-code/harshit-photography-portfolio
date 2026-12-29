@@ -53,3 +53,14 @@ img { display: block; width: 100%; height: 100%; object-fit: cover }
   --muted: #484848; --panel: rgba(255,255,252,.88); --chip: #0001;
 }
 .light::before { opacity: .48 }
+.rim, .top, .middle, .right, .bottom { display: grid; gap: 2px }
+.rim {
+  width: min(88.1cqw,117.45vh,1200px); aspect-ratio: 902/648;
+  border-radius: 22px; border: 2px solid #ffffff55; padding: 12px;
+  background: #ffffff29; grid-template-rows: 2fr 1fr;
+  box-shadow: 0 20px 60px #0004;
+}
+.top { grid-template-columns: 404fr 266fr 200fr }
+.middle { grid-template-rows: 256fr 154fr }
+.right { grid-template-rows: 64fr 116fr 146fr 80fr }
+.bottom { grid-template-columns: 314fr 274fr 282fr }
