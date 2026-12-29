@@ -78,4 +78,12 @@ async function update(req, res) {
   res.json({ ...photo, _id })
 }
 
-module.exports = { list, detail, files, create, update }
+async function remove(req, res) {
+  const _id = readId(req, res)
+  if (!_id) return
+  const result = await req.app.locals.photos.deleteOne({ _id })
+  if (!result.deletedCount) return missing(res)
+  res.status(204).end()
+}
+
+module.exports = { list, detail, files, create, update, remove }

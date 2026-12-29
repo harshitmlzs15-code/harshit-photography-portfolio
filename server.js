@@ -45,6 +45,7 @@ if (editing) {
   app.get('/api/files', photos.files)
   app.post('/api/photos', localWrite, json, photos.create)
   app.put('/api/photos/:id', localWrite, json, photos.update)
+  app.delete('/api/photos/:id', localWrite, photos.remove)
 }
 
 app.use(function missing(req, res) {
