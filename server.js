@@ -44,6 +44,7 @@ if (editing) {
   const json = express.json({ limit: '12kb' })
   app.get('/api/files', photos.files)
   app.post('/api/photos', localWrite, json, photos.create)
+  app.put('/api/photos/:id', localWrite, json, photos.update)
 }
 
 app.use(function missing(req, res) {

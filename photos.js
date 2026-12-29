@@ -67,4 +67,15 @@ async function create(req, res) {
   res.status(201).json({ ...photo, _id: result.insertedId })
 }
 
-module.exports = { list, detail, files, create }
+async function update(req, res) {
+  const _id = readId(req, res)
+  if (!_id) return
+  const photo = await validate(req.body, res)
+  if (!photo) return
+  const result = await req.app.locals.photos.updateOne({ _id }, { $set: photo })
+  // Saving identical values still matches a document.
+  if (!result.matchedCount) return missing(res)
+  res.json({ ...photo, _id })
+}
+
+module.exports = { list, detail, files, create, update }
