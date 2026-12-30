@@ -1,3 +1,48 @@
+function AvailabilityForm({ close }) {
+  const [status, setStatus] = React.useState('')
+  const [busy, setBusy] = React.useState(false)
+  const [message, report] = React.useState('Loading…')
+
+  React.useEffect(function loadStatus() {
+    request('/api/availability').then(result => {
+      setStatus(result.status)
+      report('')
+    }).catch(() => report('Could not load availability. Go back and reopen to retry.'))
+  }, [])
+
+  async function save(event) {
+    event.preventDefault()
+    setBusy(true)
+    try {
+      await request('/api/availability', {
+        method: 'PUT', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status })
+      })
+      report('Saved. Refresh the homepage to see the change.')
+    } catch {
+      report('Could not save. Check your database connection and write access.')
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  return h('form', { onSubmit: save },
+    h('h2', null, 'Booking status'),
+    h('label', null, 'Availability',
+      h('select', { value: status, disabled: busy || !status, onChange: event => {
+        setStatus(event.target.value)
+        report('')
+      } },
+        !status && h('option', { value: '' }, 'Choose status'),
+        h('option', { value: 'available' }, 'Available'),
+        h('option', { value: 'enquiries' }, 'Enquiries only'),
+        h('option', { value: 'unavailable' }, 'Unavailable'))),
+    h('small', { role: 'status' }, message),
+    h('footer', null,
+      h('button', { type: 'button', onClick: close, disabled: busy }, 'Back'),
+      h('button', { type: 'submit', disabled: busy || !status }, busy ? 'Saving…' : 'Save')))
+}
+
 function EditorForm({ files, selected, save, cancel, busy }) {
   const [step, setStep] = React.useState(0)
   const pairs = [['filename', 'title'], ['category', 'alt'], ['order', 'caption']]
@@ -36,6 +81,7 @@ function EditorForm({ files, selected, save, cancel, busy }) {
 }
 
 function Manager() {
+  const [editingStatus, showStatus] = React.useState(false)
   const [files, setFiles] = React.useState([])
   const [photos, setPhotos] = React.useState([])
   const [selected, select] = React.useState(null)
@@ -91,10 +137,12 @@ function Manager() {
   }
   return h('main', { className: 'page editor' },
     h('header', null, h('a', { href: '/' }, '← Home'), h('a', { href: '/work' }, 'View gallery')),
+    editingStatus ? h(AvailabilityForm, { close: () => showStatus(false) }) :
     selected ? h(EditorForm, { files, selected, save, cancel: () => edit(null), busy }) :
       h('section', { className: 'records' },
         h('header', null,
           h('button', { onClick: () => edit({}), disabled: busy }, 'Add photo'),
+          h('button', { onClick: () => showStatus(true), disabled: busy }, 'Availability'),
           h('button', { onClick: load, disabled: busy }, 'Reload list')),
         visible.map(photo => h('div', { className: 'entry', key: photo._id },
           h(Picture, { photo }),
@@ -103,6 +151,6 @@ function Manager() {
           h('button', { disabled: busy, onClick: () => remove(photo) }, 'Delete'))),
         !photos.length && h('p', null, 'Copy files into public/photos and reload the list.'),
         h(Pager, { page, total, change: n => setIndex(n * size) })),
-    h('small', { role: 'status' }, message))
+    !editingStatus && h('small', { role: 'status' }, message))
 }
 root.render(h(Manager))

@@ -49,7 +49,7 @@ For example, changing order sends a PUT with all six fields. photos.js validates
 
 | File | Change |
 |---|---|
-| public/profile.js | Name, greeting, email, socials, availability, bio, field note, lenses and portrait |
+| public/profile.js | Name, greeting, email, socials, bio, field note, lenses and portrait |
 | public/home.js | Tile labels and navigation |
 | public/styles.css | Type scale, light gradient, dark backdrop, white frames and responsive layout |
 | public/H-White.svg and public/H-Black.svg | Tab symbols |
@@ -73,3 +73,9 @@ Use the following build command with `npm start` as the start command. The build
 ```sh
 npm ci && npm test && curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/specialelite/SpecialElite-Regular.ttf -o public/SpecialElite.ttf && echo 'a776fcb4ceb8bdf03e2967688ebdad42680de5b91a7e62c17e718ae212d14bc4  public/SpecialElite.ttf' | sha256sum -c -
 ```
+
+### Change booking status
+
+Run the editor locally with EDIT_MODE=1 and open http://127.0.0.1:3000/manage. Choose Availability, select Available, Enquiries only or Unavailable, then Save. The home tile and contact page read the new status on refresh, window focus or within one minute.
+
+To change the live site, set MONGODB_URI privately in the editor process to the same Atlas cluster as Render. The editor needs write access to portfolioDB.settings. A local database affects only your local preview. Never expose the editor or commit credentials. Loading an empty settings collection defaults to Available. A failed read shows Contact me.

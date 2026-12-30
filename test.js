@@ -38,7 +38,38 @@ async function call(handler, expected, body, key = id.toString()) {
   check(res.code === expected, handler.name + ' returned ' + res.code)
   return res.value
 }
+async function checkAvailability() {
+  const availability = require('./availability')
+  let saved = null
+  const settings = {
+    findOne() { return saved },
+    updateOne(key, changes, options) {
+      check(key._id === 'availability' && options.upsert, 'Missing settings key or upsert')
+      saved = changes.$set
+    }
+  }
+  const req = { app: { locals: { settings } } }
+  const res = {
+    set() {},
+    status(code) { this.code = code; return this },
+    json(value) { this.value = value }
+  }
+  await availability.read(req, res)
+  check(res.value.status === 'available', 'Wrong initial status')
+  for (const status of ['available', 'enquiries', 'unavailable']) {
+    await availability.save({ ...req, body: { status } }, res)
+    await availability.read(req, res)
+    check(res.value.status === status, 'Could not save ' + status)
+  }
+  for (const body of [null, {}, { status: 'bad' }, { status: 'available', extra: true }]) {
+    res.code = 200
+    await availability.save({ ...req, body }, res)
+    check(res.code === 400 && saved.status === 'unavailable', 'Invalid status saved')
+  }
+}
+
 async function run() {
+  await checkAvailability()
   const files = await call(api.files, 200)
   for (const name of ['boats.webp', 'moon.webp', 'kiln.webp', 'portrait.webp', 'rain.webp']) {
     check(files.includes(name), 'Missing ' + name)

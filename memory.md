@@ -24,3 +24,5 @@ Keep the original Mac folder, local font and database until the new checkout is 
 
 Restored bf1d070 from the matching Git bundle. The local font is ignored by Git. Render should use the pinned Special Elite download in README.md. No database writes were made.
 Chromium loaded Special Elite at both sizes on all five pages with simulated responses from the saved photo export. Three older JPEG paths now redirect to the matching WebP images when originals are absent. In Manage, select the corresponding WebP when editing an old record. Both tab icons are transparent, without strokes.
+
+Booking status uses GET /api/availability and an editor-only PUT at the same path. One portfolioDB.settings record holds the status. The photo collection is independent. The local browser test used an in-memory database substitute.
