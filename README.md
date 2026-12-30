@@ -1,5 +1,7 @@
 # Harxhitt Photography
 
+**[View the live portfolio on Render](https://harshit-photography-portfolio.onrender.com/)**
+
 Harshit Yadav’s portfolio pairs a ten-tile home screen with an ordered gallery, stories behind the images and a local metadata editor. Express serves React 18 directly. MongoDB stores metadata. Photos live in public/photos.
 
 ## Start on macOS
