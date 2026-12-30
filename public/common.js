@@ -198,3 +198,28 @@ function TextPage({ title, label, text, children }) {
       h(Story, { key: label, photo: { category: label, caption: text } })),
     h('nav', { 'aria-label': 'Related links' }, children))
 }
+
+// Never advertise open bookings if the database cannot be reached.
+function useAvailability() {
+  const [status, setStatus] = React.useState('loading')
+  React.useEffect(function watchStatus() {
+    let active = true
+    async function load() {
+      try {
+        const result = await request('/api/availability')
+        if (active) setStatus(result.status)
+      } catch {
+        if (active) setStatus('unknown')
+      }
+    }
+    load()
+    const timer = setInterval(load, 60000)
+    window.addEventListener('focus', load)
+    return function stop() {
+      active = false
+      clearInterval(timer)
+      window.removeEventListener('focus', load)
+    }
+  }, [])
+  return status
+}

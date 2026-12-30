@@ -32,6 +32,9 @@ function Recent({ data }) {
 }
 
 function Home() {
+  const status = useAvailability()
+  const labels = { available: 'Available', enquiries: 'Enquiries', unavailable: 'Unavailable',
+    loading: 'Checking…', unknown: 'Contact me' }
   const [light, toggle] = useLightMode()
   const [panel, show] = React.useState('Home')
   return h('main', { className: 'stage', 'data-panel': panel },
@@ -46,8 +49,8 @@ function Home() {
           h(LinkTile, { label: 'Say hello', title: 'Let’s work together',
             href: '/contact', styleName: 'hello' })),
         h('div', { className: 'right' },
-          h(LinkTile, { label: 'Status', title: profile.available ? 'Available' : 'Enquiries',
-            href: '/contact#status', styleName: profile.available ? 'status available' : 'status' }),
+          h(LinkTile, { label: 'Status', title: labels[status],
+            href: '/contact#status', styleName: 'status ' + status }),
           h('button', { className: 'tile theme', onClick: toggle },
             h('b', { 'aria-hidden': true }),
             light ? 'Switch to dark mode' : 'Switch to light mode'),
