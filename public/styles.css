@@ -109,7 +109,13 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: var(--label); colo
 .portrait img { min-height: 0; object-position: 68% 50%; filter: contrast(1.16) brightness(.86) }
 .status { font-size: var(--body) }
 .status small { margin-bottom: 4px }
-.status i { top: 25% }
+/* Center the circle in the tile and draw the plus without font baseline offsets. */
+.status i { top: 0; bottom: 0; margin-block: auto; font-size: 0 }
+.status i::before, .status i::after {
+  content: ""; position: absolute; inset: 0; margin: auto;
+  width: 12px; height: 2px; background: currentColor;
+}
+.status i::after { transform: rotate(90deg) }
 .status span::before { content: "● "; color: #eac489 }
 .theme { justify-content: space-between; border: 0; font-size: var(--label); color: var(--muted); text-align: left }
 .theme b { width: 24px; height: 24px; border-radius: 50%; background: #eee; clip-path: path("M 15 0 A 12 12 0 1 0 24 14 A 9 9 0 0 1 15 0") }
@@ -180,7 +186,6 @@ time span:nth-of-type(3n) { width: .43em }
   time { font-size: 1.24rem }
   .tile small { margin-bottom: 6px }
   .status, .theme { font-size: .82rem }
-  .status i { top: auto; bottom: 10px }
   [data-panel="Notes"] .rim { grid-template-rows: 1fr 1fr }
   .gear .kit { width: 100% }
   .strip a { height: clamp(44px,12dvh,135px) }
