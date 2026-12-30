@@ -30,3 +30,5 @@ Use a disposable local database for destructive checks. Earlier database results
 
 - [x] Match the 60-commit backup against GitHub main and switch the shared stylesheet and wordmarks to Special Elite.
 - [x] Remove both favicon strokes and refresh icon URLs. Test npm and check font loading on all five routes at 1440 × 755 and 390 × 844.
+
+- [x] Test the three availability options, input validation, local write protection and production read-only behavior.

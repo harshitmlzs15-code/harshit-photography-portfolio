@@ -18,3 +18,5 @@ These choices reflect the portfolio as of 30 December 2026.
 Record future changes with their date, the affected user journey and the test that covers the decision.
 
 2026-12-30 — Use the supplied Special Elite file locally and outline Harxhitt in each SVG. Keep the existing H geometry and test font loading on every page.
+
+Use one upsert for booking status so the owner can change availability independently of gallery records. Keep the existing loopback-only write guard.

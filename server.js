@@ -2,6 +2,7 @@ const express = require('express')
 const fs = require('node:fs')
 const { MongoClient } = require('mongodb')
 const photos = require('./photos')
+const availability = require('./availability')
 
 const app = express()
 const port = Number(process.env.PORT || 3000)
@@ -9,6 +10,7 @@ const editing = process.env.EDIT_MODE === '1' && process.env.NODE_ENV !== 'produ
 const uri = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017'
 const client = new MongoClient(uri, { serverSelectionTimeoutMS: 3000 })
 app.locals.photos = client.db('portfolioDB').collection('photos')
+app.locals.settings = client.db('portfolioDB').collection('settings')
 
 function page(url, file) {
   app.get(url, function sendPage(req, res) {
@@ -34,6 +36,7 @@ for (const name of ['react', 'react-dom']) {
   })
 }
 
+app.get('/api/availability', availability.read)
 app.get('/api/photos', photos.list)
 app.get('/api/photos/:id', photos.detail)
 
@@ -55,6 +58,7 @@ if (editing) {
     res.sendFile(__dirname + '/private/manage.js')
   })
   app.get('/api/files', photos.files)
+  app.put('/api/availability', localWrite, json, availability.save)
   app.post('/api/photos', localWrite, json, photos.create)
   app.put('/api/photos/:id', localWrite, json, photos.update)
   app.delete('/api/photos/:id', localWrite, photos.remove)
