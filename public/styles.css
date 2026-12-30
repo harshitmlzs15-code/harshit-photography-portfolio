@@ -456,3 +456,21 @@ textarea { resize: none; height: min(20vh,160px) }
   .kit span { font-size: clamp(.62rem, 2.85vw, .85rem); padding: 2px; border-radius: 5px }
   .kit span:first-child { flex-basis: 100% }
 }
+
+/* Let each equipment label request enough space for its own text. */
+.kit span { flex: 1 0 auto; white-space: nowrap }
+.stage button, .stage a > span, .identity nav a { white-space: nowrap }
+@media (min-width: 960px) and (min-height: 540px) {
+  .gear .kit { container-type: inline-size }
+  .kit span { font-size: min(12.5px, 4.95cqw); padding-inline: 2px }
+}
+@media (max-width: 959px), (max-height: 539px) {
+  .kit { flex-wrap: wrap }
+  .stage .rim .theme { flex-direction: column; align-items: flex-start; gap: 4px; font-size: min(13px, 3.1vw, 2dvh) }
+  .stage .rim :is(.notes,.hello,.works) { padding-right: 6px; font-size: min(16px, 3.1vw, 2dvh) }
+  .stage :is(.notes,.hello,.works) i { top: 4px; bottom: auto; right: 5px; margin: 0 }
+}
+@media (max-height: 559px), (max-width: 959px) and (orientation: landscape) {
+  .stage .rim :is(.theme,.notes,.hello,.works) { font-size: clamp(10px, 2.35vw, 13px) }
+  .stage .rim .theme { justify-content: center }
+}
