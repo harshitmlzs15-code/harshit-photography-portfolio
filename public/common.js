@@ -47,3 +47,57 @@ function Socials() {
     return h('a', { key: name, href: url }, name)
   })
 }
+
+// A page navigation creates a new React root. Keep the preference in this browser.
+const themeKey = 'harxhitt-theme'
+function readTheme() {
+  try {
+    return localStorage.getItem(themeKey) === 'light'
+  } catch {
+    return document.documentElement.classList.contains('light')
+  }
+}
+function applyTheme(light) {
+  document.documentElement.classList.toggle('light', light)
+  const icon = document.querySelector('link[rel="icon"]')
+  if (icon) icon.href = light ? '/assets/H-Black.svg' : '/assets/H-White.svg'
+}
+applyTheme(readTheme())
+
+function useLightMode() {
+  const [light, setLight] = React.useState(readTheme)
+  React.useEffect(function syncTabs() {
+    function restore() {
+      const saved = readTheme()
+      applyTheme(saved)
+      setLight(saved)
+    }
+    window.addEventListener('storage', restore)
+    window.addEventListener('pageshow', restore)
+    return function cleanup() {
+      window.removeEventListener('storage', restore)
+      window.removeEventListener('pageshow', restore)
+    }
+  }, [])
+
+  function toggle() {
+    const next = !light
+    applyTheme(next)
+    setLight(next)
+    try {
+      localStorage.setItem(themeKey, next ? 'light' : 'dark')
+    } catch {
+      // In a browser with storage blocked, the current page can still switch.
+    }
+  }
+  return [light, toggle]
+}
+
+// Pages without a switch still follow changes made in another tab.
+if (location.pathname !== '/') {
+  function followHome() {
+    applyTheme(readTheme())
+  }
+  window.addEventListener('storage', followHome)
+  window.addEventListener('pageshow', followHome)
+}

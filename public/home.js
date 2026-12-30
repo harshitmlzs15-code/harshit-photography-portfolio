@@ -32,8 +32,11 @@ function Recent({ data }) {
 }
 
 function Home() {
-  const [light, setLight] = React.useState(false)
-  return h('main', { className: light ? 'stage light' : 'stage' },
+  const [light, toggle] = useLightMode()
+  const [panel, show] = React.useState('Home')
+  return h('main', { className: 'stage', 'data-panel': panel },
+    h('div', { className: 'panels' }, ['Home', 'Explore', 'Notes'].map(name =>
+      h('button', { key: name, 'aria-pressed': panel === name, onClick: () => show(name) }, name))),
     h('div', { className: 'rim' },
       h('div', { className: 'top' },
         h(Identity, { light }),
@@ -44,8 +47,8 @@ function Home() {
             href: '/contact', styleName: 'hello' })),
         h('div', { className: 'right' },
           h(LinkTile, { label: 'Status', title: profile.available ? 'Available' : 'Enquiries',
-            href: '/contact', styleName: profile.available ? 'status available' : 'status' }),
-          h('button', { className: 'tile theme', onClick: () => setLight(!light) },
+            href: '/contact#status', styleName: profile.available ? 'status available' : 'status' }),
+          h('button', { className: 'tile theme', onClick: toggle },
             h('b', { 'aria-hidden': true }, light ? '☀' : ''),
             light ? 'Switch to dark mode' : 'Switch to light mode'),
           h(LinkTile, { label: 'Works', title: 'View my work', href: '/work', styleName: 'works' }),
