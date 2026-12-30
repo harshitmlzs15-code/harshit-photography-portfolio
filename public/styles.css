@@ -113,7 +113,7 @@ nav { display: flex; flex-wrap: wrap; gap: 0 22px; font-size: var(--label); colo
 .status span::before { content: "● "; color: #eac489 }
 .theme { justify-content: space-between; border: 0; font-size: var(--label); color: var(--muted); text-align: left }
 .theme b { width: 24px; height: 24px; border-radius: 50%; background: #eee; clip-path: path("M 15 0 A 12 12 0 1 0 24 14 A 9 9 0 0 1 15 0") }
-.light .theme b { clip-path: none; background: none; font-size: var(--heading) }
+.light .theme b { clip-path: none; background: currentColor; width: 14px; height: 14px; margin: 5px; box-shadow: 0 -10px 0 -6px, 0 10px 0 -6px, 10px 0 0 -6px, -10px 0 0 -6px, 7px 7px 0 -6px, -7px -7px 0 -6px, 7px -7px 0 -6px, -7px 7px 0 -6px }
 .recent > a { display: block; width: 100% }
 .recent i { top: 12px }
 .strip, .kit { display: flex; gap: 3px; width: 100%; margin-top: auto; padding-top: 8px }

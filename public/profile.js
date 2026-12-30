@@ -1,7 +1,7 @@
 // Everything in this file is visible to visitors.
 const profile = {
   name: 'Harshit Yadav',
-  intro: ['Hello, I’m Harshit 👋', 'Photographer', '& visual storyteller.'],
+  intro: ['Hello, I’m Harshit', 'Photographer', '& visual storyteller.'],
   email: 'harxhitt@proton.me',
   socials: { Instagram: 'https://www.instagram.com/harxhitt.clicks', LinkedIn: 'https://www.linkedin.com/in/harxhitt/' },
   available: true,
