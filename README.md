@@ -1,57 +1,67 @@
 # Harxhitt Photography
 
-A local MERN portfolio for Harshit Yadav. The portrait is Harshit’s own photo. The three gallery samples are generated placeholders. The supplied portrait is stored as a monochrome WebP. The original color file is excluded.
+Harshit Yadav’s portfolio pairs a ten-tile home screen with an ordered gallery, stories behind the images and a local metadata editor. Express serves React 18 directly. MongoDB stores metadata. Photos live in public/photos.
 
-## Run on your Intel Mac
+## Start on macOS
 
-Unzip the folder, open Terminal there, and use a supported Node installation (tested with Node 24) and MongoDB Community 7. For an existing Homebrew service, use its exact installed formula name.
+Open the folder containing package.json in VS Code. Use Node 24, npm, MongoDB and mongosh. In the terminal run
 
 ```sh
-node -v
-npm -v
-brew services list
-brew services start mongodb-community@7.0
 mongosh --quiet --eval 'db.runCommand({ping:1})'
-npm install
-npm run demo
-node server.js
+npm ci
+npm test
+npm start
 ```
 
-If the service shows as mongodb-community without a suffix use that name. Skip the start command if it is running. A successful ping includes ok equal to 1. npm ci also installs directly from the included lockfile. There is no build or separate React process.
+If the ping returns ok equal to 1, MongoDB is already running. Otherwise start your existing MongoDB installation first. A local installation with mongod on PATH can use a new data directory in a separate terminal for a fresh database.
 
-Open http://127.0.0.1:3000/ in a browser. Do not double-click HTML files. The optional demo command adds three sample records only to an empty portfolioDB.photos. It shares the server's MONGODB_URI setting. Leave this variable unset to use mongodb://127.0.0.1:27017. Check the target before seeding. No automatic reseeding. Without records you will see “No photos yet.” The default server is read-only and may listen on network interfaces. Keep private content out of public/.
+```sh
+mkdir -p "$HOME/harxhitt-data"
+mongod --dbpath "$HOME/harxhitt-data" --bind_ip 127.0.0.1
+```
 
-## Local editing
+Use the original database directory to see existing work. Open [Home](http://127.0.0.1:3000/) and [Gallery](http://127.0.0.1:3000/work). No build is required.
 
-Stop Node with Control+C. Run the next command in the same directory. Use the numeric host exactly. Keep this unauthenticated process local and never forward its port.
+## Existing portfolio or fresh setup
+
+- Existing database users should keep the original MONGODB_URI and copy any missing public image files under their existing names. Visit [the photo list](http://127.0.0.1:3000/api/photos) to check filenames. The default is mongodb://127.0.0.1:27017 with portfolioDB.photos.
+- For an empty collection, run `npm run demo` once in another terminal and refresh. This adds The Last Crossing, The Last Time I Lived There and After Hours. It skips a populated collection. Captions are editable starting points.
+- Keep the original folder until you have verified all photos. Git stores the included files and code. It does not capture changes to your Mac’s database.
+
+## Edit a photograph
+
+Stop the public server with Ctrl+C. Run
 
 ```sh
 EDIT_MODE=1 node server.js
 ```
 
-Open http://127.0.0.1:3000/manage. NODE_ENV=production always disables management. For a busy port use PORT=3100 before the command and change the URL too.
+Open [Manage](http://127.0.0.1:3000/manage) using 127.0.0.1. The editor has no login. Keep it local.
 
-1. Place a public image such as dusk.jpg in public/photos. Use letters, digits, underscores or hyphens before one lowercase .jpg, .jpeg, .png or .webp extension. Click Reload list.
-2. Select the file. Enter Last light, Street, an accurate description for screen readers, an optional caption and order 0. Save and check /work. Lower orders appear first. Ties use ascending ID.
-3. Try Edit. Change the caption, save and reload. To inspect the request use the browser Network panel. Save builds a full JSON object from the form and sends PUT /api/photos/<id>. server.js checks origin and content type. photos.js validates the six fields and uses updateOne with $set. matchedCount distinguishes an unchanged row from a missing ID. A 200 response triggers a fresh list. Reload home to see the first three.
-4. Delete asks for confirmation. Only metadata is deleted. Remove unused image files manually once you have checked references. Stop the editor and run node server.js again.
+1. Copy a reviewed file such as river-01.webp into public/photos. Use letters, numbers, underscores or hyphens and a lowercase jpg, jpeg, png or webp extension.
+2. Select Reload list and Add photo. Choose the filename and title, enter category and alt text, then set display order and caption. Save.
+3. Edit the order to move the photo. The first three sorted entries appear on Home. Refresh Gallery to verify the change.
+4. Delete removes the record after confirmation. The physical image stays publicly accessible until you remove the file separately.
 
-## Personalize before sharing
+For example, changing order sends a PUT with all six fields. photos.js validates the filename, text and order, then uses updateOne with $set. The editor reloads the sorted list. Saving identical values also succeeds.
 
-- public/profile.js holds the greeting, bio, status, email, HTTPS links, field note, gear, portrait filename and alt text. Keep the status neutral until confirmed. Check wrapping if adding links. Clear the draft message only after replacing the examples.
-- public/home.js contains the HT mark and tile labels. public/styles.css controls layout and the rain.webp background in .stage::before. Change that reference before removing rain.webp. Update the portrait reference before removing portrait.webp. The three SVG H wordmarks are in public/.
-- Remove all demo records through Manage and all three gallery sample files after switching references. Strip sensitive metadata from any replacement photos yourself. The entire photos directory is public even without gallery records. New filenames are ignored by Git by default. Review .gitignore before including approved work. Avoid reusing the four tracked sample names for private images.
-- The public profile includes the supplied email, Instagram, LinkedIn and availability for work. No deployment is included.
+## Personalize
 
-## Troubleshooting and checks
+| File | Change |
+|---|---|
+| public/profile.js | Name, greeting, email, socials, availability, bio, field note, lenses and portrait |
+| public/home.js | Tile labels and navigation |
+| public/styles.css | Type scale, light gradient, dark backdrop, white frames and responsive layout |
+| public/H-White.svg and public/H-Black.svg | Tab symbols |
+| public/Harxhitt-White.svg and public/Harxhitt-Black.svg | Full homepage wordmarks |
 
-Check /api/photos first. An array means the database read succeeded. On a database error start MongoDB, restart Node and select Retry. If a photo fails, check spelling and case at /assets/photos/filename.webp and reselect an existing file. A 403 usually means the wrong editor origin. A 404 on /manage is expected in public mode. Never paste a database URI with credentials into source or logs.
+For the original typography, place your authorized copy at public/Bohemian-Typewriter.ttf. It is Git-ignored. The fallback is monospace. Check permissions for Bohemian Typewriter by Lukas Krakora, web embedding and outlined wordmark use before publishing or promoting paid work.
 
-Read tasks.md and memory.md for the completed checks and their limits. Repeat the CRUD checklist with a disposable photo after changes. The PDF teaches the build in order. architecture.md defines the endpoints and design.md gives the measurements.
+## Troubleshooting
 
-## Clock and lettering
-The homepage displays the viewer’s local HH:MM:SS. A one-second timer reads the current date for each tick. 
-The supplied Bohemian Typewriter by Lukas Krakora is used for all text and the three SVGs. This is a local non-commercial preview. Contact krraaa@yahoo.com for commercial licensing before promoting paid work and confirm permission for web embedding and logo use. The TTF is ignored by Git. The optional import copies the TTF into the local working folder while leaving it untracked. The SVG lettering is outlined. No font installation needed.
+- A 404 on /manage is expected in read-only mode. A 403 on save usually means the host or port differs from the editor address.
+- If photos fail to load, check MongoDB, restart Node, then check /api/photos. Match the filename and capitalization with public/photos.
+- New image names are ignored by Git by default. Review metadata, usage permissions and the Git allowlist before sharing. Anything under public is accessible by URL.
+- A full refresh in Opera uses Command + Shift + R. Theme switching lives on Home only.
 
-## Typography
-The first rules of public/styles.css set the local typeface and the size scale. The base size is 16 px at normal browser settings. Multiply by 1.618 for section headings and again for large page titles. The 1.27202 half step gives smaller labels and intermediate sizes. Responsive limits help fit the cards. Body line height is 1.618. Browser fallback handles missing symbols and emoji.
+See [architecture](architecture.md) for API details, [tasks](tasks.md) for checks and [memory](memory.md) for tested limits. Start at [agents.md](agents.md) for the full documentation map.

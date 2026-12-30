@@ -6,8 +6,6 @@ node_modules/
 db/
 public/photos/*
 !public/photos/rain.webp
-!public/photos/clay.webp
-!public/photos/ridge.webp
 !public/photos/portrait.webp
 public/Bohemian-Typewriter.ttf
 !public/photos/boats.webp

@@ -1,35 +1,27 @@
-# Implementation and verification checklist
+# Release checklist
 
-Check a box only after observing its result. Record the commands, viewport or response and any unresolved issue in memory.md.
+## Final local checks completed
 
-## Foundation
+- [x] Validate JavaScript syntax and the four allowed direct dependencies.
+- [x] Run npm test against the in-memory collection to check assets, invalid payloads, create, read, unchanged and changed updates, deletion and missing records.
+- [x] Verify Home, Work, Contact, About and both favicon assets return 200.
+- [x] Check that read-only and production-override modes return 404 for editor routes and mutation methods. Check a missing write origin returns 403 in local mode.
+- [x] Exercise ten Chromium viewport sizes with simulated API records. Check the compact home panels, gallery, detail, five text sections and editor form.
+- [x] Compare frame dimensions within and across pages at five sizes in each theme. Confirm white surfaces and a black edge in light mode.
+- [x] Document the optional starter collection, photo filenames, font fallback and local editor.
+- [x] Review README and all nine planning Markdown files.
 
-- [x] Confirm the four direct packages in rules.md and matching React versions.
-- [x] Start MongoDB and Express. Verify each HTML route returns its own page with status 200.
-- [x] Verify the two local React scripts load with no external requests.
-- [x] Show one MongoDB title in React and verify a database change after refresh.
+## Live verification on the target Mac
 
-## Visual review
+Use a disposable local database for destructive checks. Earlier database results are recorded separately in memory.md.
 
-- [x] Compare the 1024 × 768 view with the reference. Check rim, seams, independent bottom columns, portrait and greeting baseline.
-- [x] Check 1366 × 768, 1440 × 900, 768 × 1024 and 390 × 844. Check long text at 200% zoom.
-- [x] Switch both themes, observe a minute change and check visible keyboard focus.
-- [x] Test zero, one, two and four photos. Show at most three home previews in the correct order.
-- [x] Follow every preview to its own full image. Check About anchors, Contact and the return link.
-- [x] Simulate a missing file and an unavailable API. Confirm readable recovery options.
+- [ ] Run npm ci on the target machine, start MongoDB and confirm /api/photos loads.
+- [ ] Run the starter twice on an empty test database. Expect three records after both runs.
+- [ ] Create a temporary record, reload the page, edit its caption and order and verify the home preview changes.
+- [ ] Cancel deletion once, then confirm. Check for 204, a subsequent 404 on the record and the file remaining on disk.
+- [ ] Check Opera and Safari with the intended font and browser zoom. Verify the tab symbol after refresh.
 
-## CRUD walkthrough
+## Before publication
 
-- [x] Use an approved local test photo. Start with EDIT_MODE=1 node server.js and open /manage on 127.0.0.1.
-- [x] Add a record. Confirm 201 and the new ID. Refresh /work and find the title.
-- [x] Edit caption and order. Confirm 200 and verify the new position on home after refresh.
-- [x] Submit an unchanged valid record. Expect 200. Submit a negative order or ../ path. Expect 400.
-- [x] Cancel deletion first, then confirm. Expect 204 and the original image file still on disk.
-- [x] Request the deleted ID and expect 404. Request an invalid ID and expect 400.
-- [x] Verify foreign-origin writes fail in editor mode. Restart without EDIT_MODE and confirm /manage, its script, /api/files and all write routes are unavailable.
-
-## Handover
-
-- [x] Document npm install, MongoDB startup, node server.js, local editing and photo replacement.
-- [x] Ignore node_modules, local secrets, logs and .DS_Store. Review tracked assets.
-- [x] List missing owner approvals. Do not mark the site ready for publication while contact or images are placeholders.
+- [ ] Confirm the final captions, image permissions, contact information and font rights.
+- [ ] Review Git history for public assets and local configuration. Keep editing disabled on public hosts.
