@@ -101,3 +101,79 @@ if (location.pathname !== '/') {
   window.addEventListener('storage', followHome)
   window.addEventListener('pageshow', followHome)
 }
+
+// Keep one screen of records visible and recalculate when the window changes.
+function useWindowSize() {
+  const size = () => ({ width: window.innerWidth, height: window.innerHeight })
+  const [viewport, update] = React.useState(size)
+  React.useEffect(function watchWindow() {
+    function resize() { update(size()) }
+    window.addEventListener('resize', resize)
+    return () => window.removeEventListener('resize', resize)
+  }, [])
+  return viewport
+}
+
+function Pager({ page, total, change }) {
+  if (total < 2) return null
+  return h('div', { className: 'pager' },
+    h('button', { disabled: !page, onClick: () => change(page - 1), 'aria-label': 'Previous page' }, '←'),
+    h('span', { 'aria-live': 'polite' }, (page + 1) + ' / ' + total),
+    h('button', { disabled: page + 1 >= total, onClick: () => change(page + 1), 'aria-label': 'Next page' }, '→'))
+}
+
+// CSS flows excess lines into side-by-side columns. Show one column at a time.
+function Story({ photo }) {
+  const text = React.useRef(null)
+  const [page, setPage] = React.useState(0)
+  const [count, setCount] = React.useState(1)
+  const [width, setWidth] = React.useState(0)
+
+  React.useEffect(function measureCaption() {
+    const paragraph = text.current
+    const story = paragraph.parentElement
+    const spread = story.parentElement
+    function measure() {
+      // Reserve the actual height of the category, including wrapped lines.
+      const maxHeight = parseFloat(getComputedStyle(story).maxHeight)
+      const limit = Math.min(spread.clientHeight - parseFloat(getComputedStyle(spread).paddingTop),
+        maxHeight || Infinity)
+      const gap = parseFloat(getComputedStyle(paragraph).marginTop)
+      const room = limit - story.querySelector('small').offsetHeight - gap - 2
+      const width = paragraph.getBoundingClientRect().width
+      if (!width) return
+      paragraph.style.maxHeight = Math.max(26, room) + 'px'
+      if (paragraph.scrollWidth > width + 1) {
+        // Free one row for the caption controls only when they are needed.
+        paragraph.style.maxHeight = Math.max(26, room - 50) + 'px'
+      }
+      const pages = Math.max(1, Math.round(paragraph.scrollWidth / width))
+      setWidth(width)
+      setCount(pages)
+      setPage(current => Math.min(current, pages - 1))
+    }
+    const observer = new ResizeObserver(measure)
+    observer.observe(spread)
+    observer.observe(story.querySelector('small'))
+    document.fonts.ready.then(measure)
+    window.addEventListener('resize', measure)
+    return function cleanup() {
+      observer.disconnect()
+      window.removeEventListener('resize', measure)
+    }
+  }, [photo.caption])
+
+  React.useEffect(function showPage() {
+    text.current.scrollLeft = page * width
+  }, [page, count, width])
+
+  return h('section', { className: 'story', 'aria-label': photo.category || 'Caption' },
+    h('small', null, photo.category),
+    h('p', { ref: text }, photo.caption),
+    count > 1 && h('div', { className: 'story-pages' },
+      h('button', { disabled: page === 0, onClick: () => setPage(page - 1),
+        'aria-label': 'Previous caption page' }, '←'),
+      h('span', { 'aria-live': 'polite' }, (page + 1) + ' / ' + count),
+      h('button', { disabled: page === count - 1, onClick: () => setPage(page + 1),
+        'aria-label': 'Next caption page' }, '→')))
+}
