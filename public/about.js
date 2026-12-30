@@ -1,14 +1,14 @@
-root.render(h('main', { className: 'page' },
-  h('a', { href: '/' }, '← Home'),
-  h('article', null,
-    h('small', null, 'About / Harxhitt'),
-    h('h1', null, profile.name),
-    h('p', null, profile.bio),
-    h('a', { href: '/work' }, 'View my work'),
-    h('a', { href: '/contact' }, 'Say hello'),
-    h('section', { id: 'notes' },
-      h('small', null, 'Field notes'), h('h2', null, profile.headline), h('p', null, profile.note)),
-    h('section', { id: 'gear' },
-      h('h2', null, 'Camera bag'),
-      h('ul', null, profile.kit.map(item => h('li', { key: item }, item)))),
-    h('small', null, profile.draft))))
+function About() {
+  const hash = useSection()
+  const sections = {
+    '#bio': { label: 'About', title: profile.name, text: profile.bio },
+    '#notes': { label: 'Field notes', title: profile.headline, text: profile.note },
+    '#gear': { label: 'Camera bag', title: 'My kit', text: profile.kit.join('\n') }
+  }
+  const current = sections[hash] || sections['#bio']
+  return h(TextPage, current,
+    Object.entries(sections).map(([url, section]) =>
+      h('a', { key: url, href: url, 'aria-current': section === current ? 'page' : undefined }, section.label)),
+    h('a', { href: '/contact' }, 'Say hello'))
+}
+root.render(h(About))

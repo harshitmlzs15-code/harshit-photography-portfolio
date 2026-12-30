@@ -177,3 +177,24 @@ function Story({ photo }) {
       h('button', { disabled: page === count - 1, onClick: () => setPage(page + 1),
         'aria-label': 'Next caption page' }, '→')))
 }
+
+function useSection() {
+  const [hash, setHash] = React.useState(location.hash)
+  React.useEffect(function watchLinks() {
+    function change() { setHash(location.hash) }
+    window.addEventListener('hashchange', change)
+    return () => window.removeEventListener('hashchange', change)
+  }, [])
+  return hash
+}
+
+// The same two columns as a photograph, with a headline in place of the frame.
+function TextPage({ title, label, text, children }) {
+  return h('main', { className: 'viewer feature' },
+    h('header', null, h('a', { href: '/' }, '← Home'),
+      h('a', { href: '/work' }, 'View my work ↗')),
+    h('article', { className: 'spread' },
+      h('h1', null, title),
+      h(Story, { key: label, photo: { category: label, caption: text } })),
+    h('nav', { 'aria-label': 'Related links' }, children))
+}
