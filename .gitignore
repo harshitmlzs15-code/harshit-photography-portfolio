@@ -10,3 +10,8 @@ public/photos/*
 !public/photos/ridge.webp
 !public/photos/portrait.webp
 public/Bohemian-Typewriter.ttf
+!public/photos/boats.webp
+!public/photos/kiln.webp
+!public/photos/moon.webp
+*-backup-*/
+*.bundle

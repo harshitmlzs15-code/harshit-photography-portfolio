@@ -11,5 +11,4 @@ const profile = {
   kit: ['Canon EOS 1300D', '18–55 mm', '55–250 mm'],
   portrait: 'portrait.webp',
   portraitAlt: 'Harshit Yadav in glasses and a hoodie, looking up to the left',
-  draft: 'The three demo photographs in the gallery are AI-generated.'
 }
