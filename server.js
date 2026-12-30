@@ -24,6 +24,10 @@ page('/work', 'pages/work.html')
 page('/about', 'pages/about.html')
 page('/contact', 'pages/contact.html')
 app.use('/assets', express.static(__dirname + '/public', { index: false }))
+// Older gallery records may point to JPEG originals missing from a fresh checkout.
+app.get("/assets/photos/river_ganga.jpeg", (req, res) => res.redirect("/assets/photos/boats.webp"))
+app.get("/assets/photos/bricks.jpeg", (req, res) => res.redirect("/assets/photos/kiln.webp"))
+app.get("/assets/photos/somewhere.jpeg", (req, res) => res.redirect("/assets/photos/moon.webp"))
 for (const name of ['react', 'react-dom']) {
   app.get('/vendor/' + name + '.js', function sendLibrary(req, res) {
     res.sendFile(__dirname + '/node_modules/' + name + '/umd/' + name + '.production.min.js')

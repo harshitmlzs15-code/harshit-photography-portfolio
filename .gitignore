@@ -13,3 +13,5 @@ public/Bohemian-Typewriter.ttf
 !public/photos/moon.webp
 *-backup-*/
 *.bundle
+
+public/*.ttf

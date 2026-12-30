@@ -25,3 +25,8 @@ Use a disposable local database for destructive checks. Earlier database results
 
 - [ ] Confirm the final captions, image permissions, contact information and font rights.
 - [ ] Review Git history for public assets and local configuration. Keep editing disabled on public hosts.
+
+## Recovery
+
+- [x] Match the 60-commit backup against GitHub main and switch the shared stylesheet and wordmarks to Special Elite.
+- [x] Remove both favicon strokes and refresh icon URLs. Test npm and check font loading on all five routes at 1440 × 755 and 390 × 844.
