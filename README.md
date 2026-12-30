@@ -55,7 +55,7 @@ For example, changing order sends a PUT with all six fields. photos.js validates
 | public/H-White.svg and public/H-Black.svg | Tab symbols |
 | public/Harxhitt-White.svg and public/Harxhitt-Black.svg | Full homepage wordmarks |
 
-For the original typography, place your authorized copy at public/Bohemian-Typewriter.ttf. It is Git-ignored. The fallback is monospace. Check permissions for Bohemian Typewriter by Lukas Krakora, web embedding and outlined wordmark use before publishing or promoting paid work.
+Special Elite by Brian J. Bonislawsky DBA Astigmatic (AOETI), copyright 2010, is licensed under Apache 2.0. Place the unmodified font in public/SpecialElite.ttf for local use. See public/SpecialElite-LICENSE.txt. The three wordmarks use outlines from this font. A deployment needs the same font at that path before startup. The browser falls back to monospace.
 
 ## Troubleshooting
 
@@ -65,3 +65,11 @@ For the original typography, place your authorized copy at public/Bohemian-Typew
 - A full refresh in Opera uses Command + Shift + R. Theme switching lives on Home only.
 
 See [architecture](architecture.md) for API details, [tasks](tasks.md) for checks and [memory](memory.md) for tested limits. Start at [agents.md](agents.md) for the full documentation map.
+
+### Render build
+
+Use the following build command with `npm start` as the start command. The build downloads a fixed release of Special Elite, verifies the file and serves it from the same origin. For a local checkout with the supplied TTF, only npm ci and npm test are needed before starting.
+
+```sh
+npm ci && npm test && curl -fsSL --retry 2 --max-time 30 https://raw.githubusercontent.com/google/fonts/d50d12f162efc7bde4ce60f64b03949c56c9f317/apache/specialelite/SpecialElite-Regular.ttf -o public/SpecialElite.ttf && echo 'a776fcb4ceb8bdf03e2967688ebdad42680de5b91a7e62c17e718ae212d14bc4  public/SpecialElite.ttf' | sha256sum -c -
+```

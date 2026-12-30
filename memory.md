@@ -16,6 +16,11 @@ Chromium ran with sample API responses at 1440 × 755, 1024 × 768, 960 × 711, 
 
 ## Git and next steps
 
-The archived local project already contained 52 retrospective commits. Eight follow-up commits group the interface changes, starter photographs, tests and documentation. This is a history of the assembled project, not a timesheet. No remote push or deployment was performed.
+The archived local project already contained 52 retrospective commits. Eight follow-up commits group the interface changes, starter photographs, tests and documentation. This is a history of the assembled project, not a timesheet. This describes the original archive before publication.
 
 Keep the original Mac folder, local font and database until the new checkout is verified. See tasks.md for outstanding publication and device checks.
+
+## Local recovery
+
+Restored bf1d070 from the matching Git bundle. The local font is ignored by Git. Render should use the pinned Special Elite download in README.md. No database writes were made.
+Chromium loaded Special Elite at both sizes on all five pages with simulated responses from the saved photo export. Three older JPEG paths now redirect to the matching WebP images when originals are absent. In Manage, select the corresponding WebP when editing an old record. Both tab icons are transparent, without strokes.

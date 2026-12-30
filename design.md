@@ -25,7 +25,7 @@ At desktop sizes start with frame width min(88vw, 117vh, 1200px) and aspect rati
 
 ## Typography and identity
 
-Use Bohemian Typewriter when supplied locally, followed by system monospace fallbacks. Start at 16 px and use 1.618 for line height and full type steps. Half steps use 1.27202. Keep the weekday and HH:MM:SS in local time. Fixed digit widths prevent movement during updates.
+Use Special Elite when supplied locally, followed by system monospace fallbacks. Start at 16 px and use 1.618 for line height and full type steps. Half steps use 1.27202. Keep the weekday and HH:MM:SS in local time. Fixed digit widths prevent movement during updates.
 
 The H has a 1618-unit horizontal bar and two 1000-unit stems. The full name appears below the mark on the homepage. The browser tab uses the symbol alone. White marks serve dark mode and black marks serve light mode.
 

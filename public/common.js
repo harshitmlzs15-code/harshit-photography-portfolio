@@ -60,7 +60,7 @@ function readTheme() {
 function applyTheme(light) {
   document.documentElement.classList.toggle('light', light)
   const icon = document.querySelector('link[rel="icon"]')
-  if (icon) icon.href = light ? '/assets/H-Black.svg' : '/assets/H-White.svg'
+  if (icon) icon.href = light ? '/assets/H-Black.svg?v=2' : '/assets/H-White.svg?v=2'
 }
 applyTheme(readTheme())
 
