@@ -44,7 +44,8 @@ async function run() {
     check(files.includes(name), 'Missing ' + name)
   }
   for (const color of ['Black', 'White']) {
-    check(fs.existsSync('public/H-' + color + '.svg'), 'Missing favicon')
+    const icon = fs.readFileSync("public/H-" + color + ".svg", "utf8")
+    check(!icon.includes("stroke"), "Favicon should have no outline")
   }
   const photo = { title: '  Moon  ', filename: 'moon.webp', category: 'Street',
     alt: 'Moon beside a lamp', caption: '', order: 0 }
