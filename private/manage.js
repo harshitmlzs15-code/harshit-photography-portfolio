@@ -1,41 +1,52 @@
 function EditorForm({ files, selected, save, cancel, busy }) {
+  const [step, setStep] = React.useState(0)
+  const pairs = [['filename', 'title'], ['category', 'alt'], ['order', 'caption']]
+  const names = { filename: 'Image file', title: 'Title', category: 'Category',
+    alt: 'Alt text', order: 'Display order', caption: 'Caption' }
+  const limits = { title: 80, category: 40, alt: 200, caption: 500 }
+  function field(name) {
+    const props = { name, defaultValue: selected[name] ?? '', required: name !== 'caption' }
+    if (name === 'filename') {
+      if (!files.includes(props.defaultValue)) props.defaultValue = ''
+      return h('select', props, h('option', { value: '' }, 'Choose a file'),
+        files.map(file => h('option', { key: file }, file)))
+    }
+    if (name === 'order') return h('input', { ...props, type: 'number', min: 0, defaultValue: selected.order ?? 0 })
+    return h(name === 'caption' ? 'textarea' : 'input', { ...props, maxLength: limits[name] })
+  }
   function submit(event) {
     event.preventDefault()
-    const fields = new FormData(event.currentTarget)
-    const photo = Object.fromEntries(fields)
+    const form = event.currentTarget
+    for (const name of pairs[step]) {
+      if (!form.elements[name].reportValidity()) return
+    }
+    if (step < 2) return setStep(step + 1)
+    const photo = Object.fromEntries(new FormData(form))
     photo.order = Number(photo.order)
     save(photo)
   }
-
-  function field(name, label, maxLength) {
-    return h('label', null, label,
-      h(name === 'caption' ? 'textarea' : 'input', {
-        name, maxLength, defaultValue: selected[name] || '', required: name !== 'caption'
-      }))
-  }
-
-  const filename = files.includes(selected.filename) ? selected.filename : ''
-  return h('form', { onSubmit: submit },
-    h('h2', null, selected._id ? 'Edit photo' : 'Add photo'),
-    h('label', null, 'Image file',
-      h('select', { name: 'filename', required: true, defaultValue: filename },
-        h('option', { value: '' }, 'Choose a file'),
-        files.map(file => h('option', { key: file }, file)))),
-    field('title', 'Title', 80), field('category', 'Category', 40),
-    field('alt', 'Alt text', 200), field('caption', 'Caption', 500),
-    h('label', null, 'Display order',
-      h('input', { type: 'number', name: 'order', min: 0, required: true, defaultValue: selected.order || 0 })),
-    h('button', { disabled: busy }, 'Save'),
-    selected._id && h('button', { type: 'button', onClick: cancel, disabled: busy }, 'Cancel'))
+  return h('form', { onSubmit: submit, noValidate: true },
+    h('h2', null, selected._id ? 'Edit photo' : 'Add photo', ' · ', step + 1, '/3'),
+    pairs.map((pair, i) => h('div', { key: i, hidden: step !== i },
+      pair.map(name => h('label', { key: name }, names[name], field(name))))),
+    h('footer', null,
+      h('button', { type: 'button', onClick: cancel, disabled: busy }, 'Cancel'),
+      step > 0 && h('button', { type: 'button', onClick: () => setStep(step - 1) }, 'Back'),
+      h('button', { type: 'submit', disabled: busy }, step < 2 ? 'Next' : 'Save')))
 }
 
 function Manager() {
   const [files, setFiles] = React.useState([])
   const [photos, setPhotos] = React.useState([])
-  const [selected, select] = React.useState({})
+  const [selected, select] = React.useState(null)
   const [message, report] = React.useState('Loading…')
   const [busy, setBusy] = React.useState(false)
-  const [version, reset] = React.useState(0)
+  const [index, setIndex] = React.useState(0)
+  const { height } = useWindowSize()
+  const size = Math.max(1, Math.floor((height - 228) / 90))
+  const total = Math.ceil(photos.length / size)
+  const page = Math.max(0, Math.min(Math.floor(index / size), total - 1))
+  const visible = photos.slice(page * size, (page + 1) * size)
 
   async function refresh() {
     setFiles(await request('/api/files'))
@@ -49,7 +60,7 @@ function Manager() {
   function edit(photo) {
     select(photo)
     report('')
-    window.scrollTo(0, 0)
+
   }
   async function change(method, id, photo) {
     setBusy(true)
@@ -60,8 +71,8 @@ function Manager() {
         options.body = JSON.stringify(photo)
       }
       await request('/api/photos' + (id ? '/' + id : ''), options)
-      select({})
-      reset(version + 1)
+      select(null)
+      setIndex(0)
       report(method === 'DELETE' ? 'Record deleted. File kept.' : 'Saved.')
       await refresh()
     } catch (error) {
@@ -78,17 +89,20 @@ function Manager() {
       change('DELETE', photo._id)
     }
   }
-  return h('main', { className: 'page' },
-    h('a', { href: '/' }, '← Home'), h('a', { href: '/work' }, 'View gallery'),
-    h('h1', null, 'Local photo editor'),
-    h('p', null, 'Copy approved images into public/photos, then reload the list.'),
-    h('button', { onClick: load, disabled: busy }, 'Reload list'),
-    h(EditorForm, { key: selected._id || version, files, selected, save, cancel: () => edit({}), busy }),
-    h('p', { role: 'status' }, message),
-    photos.map(photo => h('div', { className: 'entry', key: photo._id },
-      h(Picture, { key: photo.filename, photo }),
-      h('span', null, photo.order + ' · ' + photo.title),
-      h('button', { disabled: busy, onClick: () => edit(photo) }, 'Edit'),
-      h('button', { disabled: busy, onClick: () => remove(photo) }, 'Delete'))))
+  return h('main', { className: 'page editor' },
+    h('header', null, h('a', { href: '/' }, '← Home'), h('a', { href: '/work' }, 'View gallery')),
+    selected ? h(EditorForm, { files, selected, save, cancel: () => edit(null), busy }) :
+      h('section', { className: 'records' },
+        h('header', null,
+          h('button', { onClick: () => edit({}), disabled: busy }, 'Add photo'),
+          h('button', { onClick: load, disabled: busy }, 'Reload list')),
+        visible.map(photo => h('div', { className: 'entry', key: photo._id },
+          h(Picture, { photo }),
+          h('span', { title: photo.title }, photo.order + ' · ' + photo.title),
+          h('button', { disabled: busy, onClick: () => edit(photo) }, 'Edit'),
+          h('button', { disabled: busy, onClick: () => remove(photo) }, 'Delete'))),
+        !photos.length && h('p', null, 'Copy files into public/photos and reload the list.'),
+        h(Pager, { page, total, change: n => setIndex(n * size) })),
+    h('small', { role: 'status' }, message))
 }
 root.render(h(Manager))
