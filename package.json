@@ -4,7 +4,8 @@
   "private": true,
   "scripts": {
     "start": "node server.js",
-    "demo": "node demo.js"
+    "demo": "node demo.js",
+    "test": "node test.js"
   },
   "dependencies": {
     "express": "^5.1.0",
