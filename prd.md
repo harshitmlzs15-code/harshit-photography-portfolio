@@ -1,33 +1,27 @@
-# Product requirements | Harxhitt Photography
+# Harxhitt Photography | Product requirements
 
-A visitor should recognize the photographer, inspect a full photograph and find a way to get in touch within two actions from home. Harshit should be able to change the collection locally without editing React components.
+Harshit Yadav photographs landscapes, portraits, street scenes and nature. A visitor can open a featured picture in one action or choose another from the gallery. The owner can reorder photographs locally without changing React code.
 
 ## Visitor journeys
 
-| Start | Action | Expected result |
-|---|---|---|
-| Home | View my work | A gallery opens in the photographer's chosen order. |
-| Gallery | Select a thumbnail | The uncropped image opens with title, category and caption. A visible Back control returns to the gallery. |
-| Home | Select a featured frame | Open that exact photo directly by ID. |
-| Home | About | Read a short bio and see a link to the gallery. |
-| Home | Say hello or status plus | Open Contact with a readable address and email link when configured. |
-| Home | Toggle the moon or sun | Change all tile colors and the action label together. |
-| Home | Select the gear arrow | Read the equipment section on About. |
+| Starting point | Outcome |
+|---|---|
+| Identity | Read the introduction and local clock, visit Instagram or LinkedIn, or start an email. |
+| Theme | Set light or dark mode once on Home. Carry that choice across pages, refreshes and tabs when storage is available. |
+| Recent work | Open one of the first three ordered records by ID. |
+| View my work | Browse equal white frames. Fit each photo without a crop. Page through larger collections. |
+| Photo | Read its title, category and caption. Return to the gallery or read more using caption controls. |
+| About, Field notes, Camera bag | Read the biography, latest note or Canon kit in a text spread. |
+| Status, Let’s work together | Check current availability and use a public contact link. |
 
-## Content
+## Owner workflow
 
-Use Harshit Yadav and Harxhitt. Suggested introduction lines are “HELLO, I’M HARSHIT 👋”, “PHOTOGRAPHER” and “& VISUAL STORYTELLER.” Keep them editable. Begin with the known Canon EOS 1300D, 18–55 mm and 55–250 mm lenses. Use equipment names as text. Default status is “Enquiries” until availability is confirmed.
+Copy a public image into public/photos, then choose it in the local editor. Enter title, category, alt text, display order and caption. Save, reload and check the gallery. Changing order updates the home preview. Confirming deletion removes only the database entry.
 
-Support a short field note on the home page and a longer version on About. Use a factual starter such as “One camera, two lenses” followed by the gear list. Hide blank social links. Keep private contact details out of the seed data. Show “Contact details coming soon” in a draft with no address. A public release needs an approved contact method and real photos.
+## Acceptance
 
-## Owner journey
-
-On the loopback-only editing server, add a photo by selecting an existing local filename and entering descriptive metadata. Edit its caption and order, reload to confirm persistence, then cancel or confirm deletion. Deletion removes the record only. The owner manages the physical images in the photos folder.
-
-## Completion criteria
-
-- The ten home tiles fit the reference viewport with no scrolling or clipped labels. Supporting pages may scroll.
-- Each control has an actual destination, a keyboard focus indicator and a readable name.
-- The gallery handles loading, empty, missing-image and server-error states. A failed request offers Retry and leaves navigation usable.
-- Local CRUD survives refresh. Public mode exposes no editing page or write operation.
-- No accounts, booking system, payment, analytics, upload service or external feed.
+- At 1024 × 768 the home mosaic shows all ten tiles. Compact screens use Home, Explore and Notes. Standard content fits one viewport.
+- Keyboard users can navigate links, change pages and identify focus. Empty results and failed loads leave a way out. Failed requests offer Retry.
+- The full photo keeps its composition. Home preview crops are intentional.
+- Editing is available only on the designated loopback server. Public mode permits reading only.
+- Email links handle enquiries. Accounts, uploads, analytics, payments and booking automation are outside scope.

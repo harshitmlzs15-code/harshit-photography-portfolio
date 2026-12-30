@@ -6,10 +6,10 @@ Use the attached 1024 × 768 reference as the visual guide. Approximate measurem
 
 | Tile | x, y | Width × height | Content and action |
 |---|---|---|---|
-| Identity | 75, 74 | 404 × 412 | HT mark at top left, live weekday and time at top right, introduction and links low on the left |
+| Identity | 75, 74 | 404 × 412 | Harxhitt wordmark at top left, live weekday and time at top right, introduction and links low on the left |
 | Portrait | 481, 74 | 266 × 256 | Monochrome profile facing inward toward the introduction |
 | Say hello | 481, 332 | 266 × 154 | “LET’S WORK TOGETHER” with Contact arrow |
-| Status | 749, 74 | 200 × 64 | Label, short status and a plus linking to Contact |
+| Status | 749, 74 | 200 × 64 | Label, short status and a plus linking to /contact#status |
 | Theme | 749, 140 | 200 × 116 | Moon above “SWITCH TO LIGHT MODE” in dark mode, inverse in light mode |
 | Works | 749, 258 | 200 × 146 | “VIEW MY WORK” and Gallery arrow |
 | About | 749, 406 | 200 × 80 | Small label and About arrow |
@@ -23,15 +23,22 @@ Use a parent CSS grid with two rows in a 412 to 206 ratio. Make the top grid col
 
 At desktop sizes start with frame width min(88vw, 117vh, 1200px) and aspect ratio 902 / 648. Check text fit before forcing a fixed height. Keep the reference's large empty area above the greeting. Use 12–16 px tile padding and 15 px corners. Keep the portrait edge-to-edge with object-fit cover. Adjust object-position to retain eyes and hair. Use contain for the full photo view.
 
-## Tone and type
+## Typography and identity
 
-- Use a system monospace stack such as ui-monospace, Menlo, monospace. At reference size use 23 px introduction text with 29 px line height, 17–18 px headings, 12 px labels and a 24 px clock. Keep weights regular and scale modestly with available width.
-- Dark palette starts at #0b0b0b behind translucent charcoal tiles. Use #f5f5f3 text and #c9c9c6 labels. Light mode uses #eeede9, near-white tiles and #171717 text. Add a dark or light wash behind text when the background interferes.
-- Reserve green for confirmed availability. Keep color mainly in the three small photographs. Use a 30 px translucent circular arrow inside a larger clickable region. Use text glyphs and CSS for arrows, plus, moon and sun. An HT text mark can stand in for the owner's logo.
-- Display the viewer's weekday and 24-hour HH:MM using the same local date. Update on minute changes. Never hardcode the reference time.
+Use Bohemian Typewriter when supplied locally, followed by system monospace fallbacks. Start at 16 px and use 1.618 for line height and full type steps. Half steps use 1.27202. Keep the weekday and HH:MM:SS in local time. Fixed digit widths prevent movement during updates.
 
-## Smaller screens and accessibility
+The H has a 1618-unit horizontal bar and two 1000-unit stems. The full name appears below the mark on the homepage. The browser tab uses the symbol alone. White marks serve dark mode and black marks serve light mode.
 
-At widths below 960 px or heights below 680 px, allow vertical scrolling and use two columns with identity spanning both. Below 600 px stack identity, portrait, status, theme, works, contact, about, selected frames, field notes and gear. Keep work and contact easy to find through the identity links. Use natural heights, wrap long email addresses and avoid horizontal scrolling.
+## Light and dark surfaces
 
-Use links for navigation and buttons for state changes. Keep each featured frame a separate link. Never nest buttons in links. Give icon-only controls descriptive names, provide visible focus and use at least 44 px touch targets. Keep decorative background images silent. Check both themes with keyboard navigation and enlarged text. Avoid added navigation bars, gradients in bright colors, animated cursors and unrelated badges.
+Dark mode layers charcoal tiles over blurred rain.webp. Light mode uses a separate ivory and grey window-light gradient on the stage background. Never filter a parent containing photographs. Green indicates availability.
+
+## Gallery and reading pages
+
+Place each complete photo inside an equal white frame with responsive padding. Light mode adds a 1 px black edge. Titles sit below each frame. A single image opens in a 1.618 to 1 spread with its title beneath it and caption alongside. The five information sections replace the picture with a large heading. Portrait screens stack the columns.
+
+## Compact screens
+
+Below 960 px wide or 540 px high, use Home, Explore and Notes panels. Keep the grid at intermediate laptop heights with smaller padding. Recalculate gallery and editor capacity on resize. Use caption arrows when text exceeds the available height.
+
+Use anchors for destinations and buttons for actions. Preserve keyboard focus outlines, descriptive alternative text, labelled arrow buttons and 44 px control targets.

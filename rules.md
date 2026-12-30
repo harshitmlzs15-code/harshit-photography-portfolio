@@ -25,3 +25,11 @@ The standalone Hello World server, event-loop demonstration, custom events, Grap
 - Never pass a request body directly into MongoDB. Accept only the specified fields and types. Never build file paths from unchecked input.
 - Keep secrets and private photos out of public folders, logs, commits and documentation. Everything served from the photos folder is public.
 - If a desired feature needs a new package, simplify it within the syllabus and record the tradeoff in decisions.md.
+
+## Maintenance and testing
+
+Use localStorage for the single theme preference, CSS for both backgrounds and ordinary browser events for resizing and navigation. Keep controls usable when content grows by paging records and captions. Never hide a whole page to conceal overflow.
+
+Run test.js with Node. Its small in-memory substitute exercises the existing handlers without touching MongoDB. External browser checks are development evidence only. Do not add their tools to the application dependencies.
+
+Keep only reviewed image paths in the Git allowlist. Backups, local font files and new photo names remain ignored. A Git ignore rule does not restrict Express access to public files.

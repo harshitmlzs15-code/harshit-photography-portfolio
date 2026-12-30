@@ -1,8 +1,8 @@
 # Architecture | One Express server
 
-The browser requests a page from Express. Express reads the corresponding HTML shell using fs. The shell loads local React, ReactDOM and the page script in that order. React calls a relative REST URL using fetch. Express queries MongoDB and responds with JSON. React updates its state and renders the result.
+The browser requests a page from Express. Express reads the corresponding HTML shell using fs. The shell loads local React, ReactDOM, profile.js, common.js and the page script in that order. React calls a relative REST URL using fetch. Express queries MongoDB and responds with JSON. React updates its state and renders the result.
 
-## Suggested implementation files
+## Implementation files
 
 | Location | Responsibility |
 |---|---|
@@ -17,30 +17,32 @@ The browser requests a page from Express. Express reads the corresponding HTML s
 
 Register GET routes for fixed page paths. Handle fs errors with a simple 500 page. Send HTML as text/html with UTF-8. Mount only public assets under /assets. Expose exactly the two installed files react/umd/react.production.min.js and react-dom/umd/react-dom.production.min.js through fixed vendor URLs using Express sendFile with absolute paths. Never expose all of node_modules or the project root.
 
-Use React.createElement with a short local alias h and ReactDOM.createRoot. Example for a first component in work.js after the scripts load and the root element exists
+## Browser state
 
-```js
-const h = React.createElement
+public/common.js defines h as React.createElement and creates one root per HTML shell. Collection fetches records and renders loading, retry or empty states. Picture handles failed image loads. Story measures available space and pages overflowing captions. TextPage reuses Story for text sections.
 
-function PhotoCard({ photo }) {
-  return h('a', { href: '/work?id=' + photo._id },
-    h('img', { src: '/assets/photos/' + photo.filename, alt: photo.alt }),
-    h('span', null, photo.title)
-  )
-}
-```
+Home is the only theme controller. applyTheme updates the html class and favicon. The harxhitt-theme key survives navigation when storage is available. Other tabs listen for storage changes and restored pages handle pageshow.
+
+Gallery slices the ordered response in memory. Row and column capacity depend on the viewport. The final page keeps the same grid dimensions. The editor pages its own records and keeps the three field pairs mounted while switching steps. The server always receives all six fields.
+
+| URL | Component or selection |
+|---|---|
+| /work?id= followed by 24 hex digits | Frame with one record |
+| /about, /about#notes, /about#gear | About with biography, field note or equipment |
+| /contact, /contact#status | Contact with enquiry details or availability |
+| /manage | Manager, only in local editing mode |
 
 ## Database
 
-Default local URI is mongodb://127.0.0.1:27017. Use database portfolioDB and collection photos. Read MONGODB_URI from the server environment when configured. Let MongoDB create _id. Return it to the browser as a hex string. Example input for a future owner-supplied file
+Default local URI is mongodb://127.0.0.1:27017. Use database portfolioDB and collection photos. Read MONGODB_URI from the server environment when configured. Let MongoDB create _id. Return it to the browser as a hex string. Example for the included moon photograph
 
 ```json
 {
-  "title": "Last light",
-  "filename": "last-light.jpg",
-  "alt": "A cyclist crossing a bridge in evening light",
+  "title": "After Hours",
+  "filename": "moon.webp",
+  "alt": "The moon appears at the end of a streetlight",
   "category": "Street",
-  "caption": "The last rider before dusk.",
+  "caption": "A shift in position changes the composition.",
   "order": 1
 }
 ```

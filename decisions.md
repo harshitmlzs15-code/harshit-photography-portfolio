@@ -1,18 +1,18 @@
-# Decision record
+# Design and implementation decisions
 
-| Decision | Reason | Consequence |
-|---|---|---|
-| Adapt students to photos | The student REST lab already covers the required operations. | Keep the original studentDB untouched. |
-| Use local React 18 browser builds and createElement | This keeps React within the named stack without a compiler. | Element calls are more verbose. Keep components small. |
-| Serve separate HTML pages through Express | This matches the fs routing exercise. | Links reload pages. No client router is needed. |
-| Use the official MongoDB driver | The syllabus uses direct collection operations. | Validate inputs explicitly in JavaScript. |
-| Use a filename selector | Existing local files can be listed with fs. | Add images manually before creating records. |
-| Keep identity details in profile.js | A single public content file is easy to locate and explain. | Only photo metadata uses database CRUD. |
-| Keep management on loopback | The syllabus does not cover a public authentication system. | No remote admin dashboard. Local edits affect only the configured database. |
-| Use a temporary home theme | React state handles the screenshot interaction. | Reload returns to dark mode. |
-| Replace resources and software with notes and gear | These tiles can tell visitors how the photographer works. | Preserve the reference layout while changing its copy. |
+These choices reflect the portfolio as of 30 December 2026.
 
-For a later change, append the date, requested change, syllabus connection and effect on the checklist. Keep these defaults until the owner revises them.
+| Choice | Reason and tradeoff |
+|---|---|
+| Local React 18 scripts and createElement | No compiler is required. Components use explicit function calls. |
+| Separate Express HTML routes | Each page can be reloaded directly. Shared preferences need browser storage. |
+| One theme control on Home | A visitor makes one choice. Storage and pageshow events keep other pages consistent. |
+| Independent light gradient | Soft shadows keep the tiles distinct. The portrait and gallery retain their original tones. |
+| Symbol-only favicon | The name is illegible at tab size. Keep it in the larger wordmark. |
+| White frames with a light-mode outline | Landscape and portrait shots remain whole. Padding varies visually with aspect ratio. |
+| Viewport pagination | More records or longer captions add pages. For a small portfolio, reading the complete list keeps the API simple. |
+| MongoDB documents and local filenames | Reordering requires only a metadata change. Files must be copied separately when moving machines. |
+| Loopback editing | No public login system is needed. Never expose the editor through a tunnel. |
+| Optional starter records | Three owner images replace the earlier gallery samples. The old rain image remains a decorative backdrop. Existing collections are skipped. |
 
-## 30 December 2026
-To show the requested composition before owner assets arrive, use local AI-generated stand-ins and an optional empty-collection demo using insertOne. The rain photo doubles as a CSS backdrop. No auto-seeding on startup. About and demo captions identify the samples. This adds a removal check before release. Use Express 5 for rejected async handlers and the existing JSON error middleware. No new direct packages.
+Record future changes with their date, the affected user journey and the test that covers the decision.
